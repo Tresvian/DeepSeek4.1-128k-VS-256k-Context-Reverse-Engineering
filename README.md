@@ -146,8 +146,6 @@ Compare its JSON output with `public/expected.json` exactly.
 | Output tokens | 718,739 | 474,474 |
 | Uncached input tokens | 5,995,292 | 5,729,109 |
 | Cache-read tokens | 58,034,944 | 96,490,240 |
-| Final measured context surface | 28,048 | 158,805 |
-| Final context pressure | 79,212 | 199,589 |
 
 These counters describe the recorded runs; they are not normalized performance percentages. Live model time excludes tool execution, pauses, machine downtime and failed tool calls.
 
