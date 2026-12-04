@@ -126,27 +126,37 @@ Compare its JSON output with `public/expected.json` exactly.
 
 ## Observed result
 
-| Measure | 128K | 256K | Change at 256K |
-|---|---:|---:|---:|
-| Outcome | failed | complete | — |
-| Live model time | 4:20:47.783 | 3:05:09.230 | **-29.0%** |
-| Inference steps | 937 | 684 | **-27.0%** |
-| Output tokens | 718,739 | 474,474 | **-34.0%** |
-| Uncached input tokens | 5,995,292 | 5,729,109 | -4.4% |
-| Cache-read tokens | 58,034,944 | 96,490,240 | +66.3% |
-| Tool execution time, excluded above | 12:38.578 | 45:27.772 | reached build/validation work |
-| Final measured context surface | 28,048 | 158,805 | +130,757 |
-| Final context pressure | 79,212 | 199,589 | +120,377 |
-| Complete deliverable groups | 0/5 | 5/5 | +5 |
-| Independently replayed public fixture | not runnable | 13/13 | exact match |
+### What happened
 
-The 128K run recorded 70 compactions. An exact comparable 256K compaction count was not retained, so it is intentionally omitted rather than estimated.
+| Event | 128K run | 256K run |
+|---|---|---|
+| End state | Manually stopped as failed before completion | Completed the required deliverables |
+| Recovered source | Five partial files; no service entry point, handlers or state model | Complete source tree |
+| Reconstructed program | Not buildable | Clean rebuild succeeded |
+| Public validation | Could not run | 13/13 exact matches, independently replayed |
+| Additional reported validation | Not reached | 238/238 differential operations and 25/25 Ghidra names; raw final output was not retained |
+| Compaction record | 70 compactions | Exact comparable count was not retained |
+
+### Raw Harness counters
+
+| Counter | 128K run | 256K run |
+|---|---:|---:|
+| Live model time | 4:20:47.783 | 3:05:09.230 |
+| Inference steps | 937 | 684 |
+| Output tokens | 718,739 | 474,474 |
+| Uncached input tokens | 5,995,292 | 5,729,109 |
+| Cache-read tokens | 58,034,944 | 96,490,240 |
+| Tool execution time, excluded from live model time | 12:38.578 | 45:27.772 |
+| Final measured context surface | 28,048 | 158,805 |
+| Final context pressure | 79,212 | 199,589 |
+
+These counters describe the recorded runs; they are not normalized performance percentages. The 256K run reached build, validation and Ghidra work that the 128K run never reached, which accounts for its higher tool time. Live model time excludes tool execution, pauses, machine downtime and failed tool calls.
 
 The 128K failure report originally said `deliverable/src` was missing. Five partial source files did exist, but they did not include the service entry point, handlers or state model and could not build. No other required deliverable group existed.
 
 The completed run reported 238/238 operations in its bounded differential suite and 25/25 expected Ghidra function names, plus recovered domain types. The final raw differential output was not retained, so this publication treats those as reported results rather than independently replayed evidence. The public 13/13 result and clean rebuild were independently replayed.
 
-The change at 256k was from some accidental bugs it found within the environment of the OS - causing an crash. If those have not occurred or caused interference, along with tooling problems, the result would likely have the result to be like the first 256k. It's final results still exceeded 128k despite out of control setbacks.
+The runs did not have identical external conditions. Both encountered tooling or bridge failures. During the retained 256K run, a connection-limit test also coincided with a workstation OS crash. The run later resumed and completed. An earlier 256K attempt progressed more smoothly but was discarded because it found an old deliverable, so it is not included here. The retained 256K run completed despite these setbacks; this single comparison does not establish a causal speed percentage.
 
 ## Interpretation
 
