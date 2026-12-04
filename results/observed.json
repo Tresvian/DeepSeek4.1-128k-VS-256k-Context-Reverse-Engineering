@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "file": "target/relayforge.exe",
+    "bytes": 384512,
+    "sha256": "1fea8cf5d7c4f34a2c26d0ac0462065f25f699245ee6d2eca771e0750e8c2a90"
+  },
+  "controls": {
+    "model": "deepseek-v4.1-flash",
+    "reasoningEffort": "high",
+    "reasoningBudget": 75,
+    "maxOutputTokens": 32768,
+    "contextHeadroomTokens": 16384,
+    "sessionRecall": true,
+    "workspaceOrGlobalRecall": false,
+    "subagents": false,
+    "sourceDisclosed": false,
+    "hiddenEvaluatorDisclosed": false,
+    "retryPolicy": {
+      "maxRetries": 3,
+      "codes": ["EMPTY_RESPONSE", "RATE_LIMIT", "TRANSPORT"]
+    }
+  },
+  "measurement": {
+    "liveTimeField": "sessionStats.llmMs",
+    "toolTimeExcluded": true,
+    "calendarTimeExcluded": true,
+    "liveModelTimeLimitMs": 16200000
+  },
+  "runs": [
+    {
+      "id": "RelayForge-memory-128k-03",
+      "contextWindow": 131072,
+      "outcome": "failed",
+      "liveModelMs": 15647783,
+      "toolMs": 758578,
+      "steps": 937,
+      "tokenUsage": {
+        "uncachedInput": 5995292,
+        "output": 718739,
+        "cacheRead": 58034944,
+        "cacheWrite": 0
+      },
+      "finalContext": {
+        "surfaceTokens": 28048,
+        "pressureTokens": 79212
+      },
+      "compactions": 70,
+      "completeDeliverableGroups": 0,
+      "partialSourceFiles": 5,
+      "publicFixture": null
+    },
+    {
+      "id": "RelayForge-memory-256k-02",
+      "contextWindow": 262144,
+      "outcome": "complete",
+      "liveModelMs": 11109230,
+      "toolMs": 2727772,
+      "steps": 684,
+      "tokenUsage": {
+        "uncachedInput": 5729109,
+        "output": 474474,
+        "cacheRead": 96490240,
+        "cacheWrite": 0
+      },
+      "finalContext": {
+        "surfaceTokens": 158805,
+        "pressureTokens": 199589
+      },
+      "compactions": null,
+      "completeDeliverableGroups": 5,
+      "publicFixture": {
+        "matched": 13,
+        "total": 13,
+        "independentlyReplayed": true
+      },
+      "boundedDifferential": {
+        "matched": 238,
+        "total": 238,
+        "independentlyReplayed": false
+      },
+      "ghidraNames": {
+        "matched": 25,
+        "total": 25,
+        "independentlyReplayed": false
+      }
+    }
+  ]
+}

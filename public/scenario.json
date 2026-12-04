@@ -1,0 +1,15 @@
+[
+  {"method":"GET","path":"/v1/status"},
+  {"method":"POST","path":"/v1/nodes","request_id":"p-node","body":"name=alpha&capacity=100&zone=2"},
+  {"method":"POST","path":"/v1/nodes","request_id":"p-node","body":"name=alpha&capacity=100&zone=2"},
+  {"method":"GET","path":"/v1/nodes/100"},
+  {"method":"POST","path":"/v1/nodes/100/jobs","request_id":"p-job","body":"kind=scan&units=40&priority=7&nonce=99"},
+  {"method":"GET","path":"/v1/jobs/1000"},
+  {"method":"POST","path":"/v1/aliases","request_id":"p-alias","body":"name=jobview&target=job"},
+  {"method":"GET","path":"/v1/alias/jobview/1000"},
+  {"method":"POST","path":"/v1/jobs/1000/advance","request_id":"p-advance-1","body":"steps=15","fragments":[1,2,3,5,8]},
+  {"method":"GET","path":"/v1/jobs/1000/history"},
+  {"method":"PUT","path":"/v1/nodes/100/quota","request_id":"p-quota","body":"limit=60"},
+  {"method":"POST","path":"/v1/jobs/1000/advance","request_id":"p-advance-2","body":"steps=100"},
+  {"method":"GET","path":"/v1/snapshot"}
+]

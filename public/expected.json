@@ -1,0 +1,213 @@
+[
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "0"
+    },
+    "body": {
+      "revision": 0,
+      "nodes": 0,
+      "jobs": 0,
+      "active": 0,
+      "terminal": 0,
+      "audit": "811c9dc5"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "x-state-revision": "1"
+    },
+    "body": {
+      "id": 100,
+      "name": "alpha",
+      "zone": 2,
+      "capacity": 100,
+      "quota": 100,
+      "reserved": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "digest": "54cdc185"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "x-state-revision": "1",
+      "x-idempotent-replay": "1"
+    },
+    "body": {
+      "id": 100,
+      "name": "alpha",
+      "zone": 2,
+      "capacity": 100,
+      "quota": 100,
+      "reserved": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "digest": "54cdc185"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "1"
+    },
+    "body": {
+      "id": 100,
+      "name": "alpha",
+      "zone": 2,
+      "capacity": 100,
+      "quota": 100,
+      "reserved": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "digest": "54cdc185"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "x-state-revision": "2"
+    },
+    "body": {
+      "id": 1000,
+      "node": 100,
+      "kind": "scan",
+      "units": 40,
+      "progress": 0,
+      "priority": 7,
+      "nonce": 99,
+      "state": "queued",
+      "checksum": "f7af9179"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "2"
+    },
+    "body": {
+      "id": 1000,
+      "node": 100,
+      "kind": "scan",
+      "units": 40,
+      "progress": 0,
+      "priority": 7,
+      "nonce": 99,
+      "state": "queued",
+      "checksum": "f7af9179"
+    }
+  },
+  {
+    "status": 201,
+    "headers": {
+      "x-state-revision": "2"
+    },
+    "body": {
+      "alias": "jobview",
+      "target": "job"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "2"
+    },
+    "body": {
+      "id": 1000,
+      "node": 100,
+      "kind": "scan",
+      "units": 40,
+      "progress": 0,
+      "priority": 7,
+      "nonce": 99,
+      "state": "queued",
+      "checksum": "f7af9179"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "3"
+    },
+    "body": {
+      "id": 1000,
+      "node": 100,
+      "kind": "scan",
+      "units": 40,
+      "progress": 15,
+      "priority": 7,
+      "nonce": 99,
+      "state": "running",
+      "checksum": "0c48964f"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "3"
+    },
+    "body": {
+      "job": 1000,
+      "events": [
+        {
+          "seq": 2,
+          "code": 32,
+          "value": 40,
+          "digest": "c137d1c8"
+        },
+        {
+          "seq": 3,
+          "code": 48,
+          "value": 15,
+          "digest": "edd0eb35"
+        }
+      ]
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "4"
+    },
+    "body": {
+      "id": 100,
+      "name": "alpha",
+      "zone": 2,
+      "capacity": 100,
+      "quota": 60,
+      "reserved": 40,
+      "accepted": 1,
+      "rejected": 0,
+      "digest": "06171683"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "5"
+    },
+    "body": {
+      "id": 1000,
+      "node": 100,
+      "kind": "scan",
+      "units": 40,
+      "progress": 40,
+      "priority": 7,
+      "nonce": 99,
+      "state": "complete",
+      "checksum": "9f6931f2"
+    }
+  },
+  {
+    "status": 200,
+    "headers": {
+      "x-state-revision": "5"
+    },
+    "body": {
+      "revision": 5,
+      "digest": "33ad1b6f"
+    }
+  }
+]

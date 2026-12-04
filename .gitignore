@@ -1,0 +1,7 @@
+deliverable/
+scratch/
+ghidra/
+*.gpr
+*.rep/
+__pycache__/
+*.pyc
