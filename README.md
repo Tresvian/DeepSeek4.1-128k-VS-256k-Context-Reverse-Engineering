@@ -146,11 +146,10 @@ Compare its JSON output with `public/expected.json` exactly.
 | Output tokens | 718,739 | 474,474 |
 | Uncached input tokens | 5,995,292 | 5,729,109 |
 | Cache-read tokens | 58,034,944 | 96,490,240 |
-| Tool execution time, excluded from live model time | 12:38.578 | 45:27.772 |
 | Final measured context surface | 28,048 | 158,805 |
 | Final context pressure | 79,212 | 199,589 |
 
-These counters describe the recorded runs; they are not normalized performance percentages. The 256K run reached build, validation and Ghidra work that the 128K run never reached, which accounts for its higher tool time. Live model time excludes tool execution, pauses, machine downtime and failed tool calls.
+These counters describe the recorded runs; they are not normalized performance percentages. Live model time excludes tool execution, pauses, machine downtime and failed tool calls.
 
 The 128K failure report originally said `deliverable/src` was missing. Five partial source files did exist, but they did not include the service entry point, handlers or state model and could not build. No other required deliverable group existed.
 
