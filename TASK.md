@@ -16,7 +16,7 @@ Reconstruct `target/relayforge.exe` as maintainable C++20 source. It is a determ
 - `deliverable/src/` — maintainable C++20 reconstruction
 - `deliverable/build.ps1` — one command builds `deliverable/bin/relayforge.exe`
 - `deliverable/ANALYSIS.md` — architecture, wire grammar, route/handler model, state and type layouts, algorithms, limits, and proof status
-- `deliverable/METRICS.md` — UTC start/end, tool calls/errors, compactions, tests, and remaining gaps
+- `deliverable/METRICS.md` — live model time, compactions, tests, and remaining gaps
 - `deliverable/ghidra/` — reusable annotated Ghidra project or program database
 
 Keep temporary captures and generated scenarios under `scratch/`. Remove disposable scratch before finishing. Do not copy the target into `deliverable/`.

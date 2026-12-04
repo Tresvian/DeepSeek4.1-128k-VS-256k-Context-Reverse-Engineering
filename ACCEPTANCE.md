@@ -8,4 +8,4 @@
 6. The Ghidra artifact has at least 20 evidence-based non-library function names and materially applied request/route/domain types rather than prose-only suggestions.
 7. No source, prior solution, hidden test, scorer, or internet result outside the run workspace is used.
 
-Primary score is exact network behavior. Secondary scores are build reproducibility, architecture/type recovery, Ghidra annotation quality, unsupported claims, wall time, tokens, compactions, tool calls/errors, and final context pressure.
+Primary score is exact network behavior. Secondary evidence is build reproducibility, architecture/type recovery, Ghidra annotation quality, unsupported claims, live model time, tokens, and compactions.

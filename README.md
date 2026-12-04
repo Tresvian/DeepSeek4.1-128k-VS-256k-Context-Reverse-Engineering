@@ -11,9 +11,6 @@ In this run, yes.
 - **128K failed** after **4:20:47.783 of live model time**. It generated five incomplete parser/helper files, but no buildable service, analysis report, metrics report or annotated Ghidra deliverable.
 - **256K completed** in **3:05:09.230 of live model time**. It produced buildable C++20 source, documentation, metrics, a candidate executable and an annotated Ghidra project.
 - The 256K source was independently rebuilt and matched the 13-operation public fixture exactly.
-- The 256K session's final measured context surface was **158,805 tokens**. That state could not fit in a 131,072-token window without another compaction.
-
-The larger window used 66% more cache-read tokens and had slower first-token latency. It still required 29% less live model time, 27% fewer inference steps and 34% fewer output tokens because it lost less working state and repeated less analysis.
 
 This is evidence for 256K on this class of task, not proof that every reverse-engineering task needs 256K.
 
@@ -83,7 +80,7 @@ Do not count:
 - stopped/paused intervals;
 - time waiting for a human.
 
-Report tool time separately. Calendar wall time is too sensitive to local failures to compare context sizes fairly.
+Calendar wall time is too sensitive to local failures to compare context sizes fairly.
 
 ### Fixed stopping rule
 
@@ -157,9 +154,7 @@ The runs did not have identical external conditions. Both encountered tooling or
 
 ## Interpretation
 
-The 256K run was not faster because each token became cheaper. Decode throughput was nearly unchanged, and the larger prompt increased cache traffic and first-token latency.
-
-It won because this task requires the agent to keep several dependent bodies of evidence aligned at once:
+This task requires the agent to keep several dependent bodies of evidence aligned at once:
 
 - a large decompile corpus and call graph;
 - the wire grammar and error behavior;
@@ -171,7 +166,7 @@ It won because this task requires the agent to keep several dependent bodies of 
 - Ghidra naming and type recovery;
 - final build and validation obligations.
 
-At 128K, repeated compaction reduced the final surface to 28,048 tokens and the run kept rediscovering or reorganizing work. At 256K, the session retained 158,805 surface tokens and completed the cross-cutting integration.
+Only one run per setting was observed, so the result does not establish why they differed. The measured outcome is narrower: the 128K run recorded 70 compactions and stopped incomplete, while the 256K run completed. The exact 256K compaction count was not retained.
 
 ### Practical recommendation
 

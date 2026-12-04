@@ -33,17 +33,12 @@
       "contextWindow": 131072,
       "outcome": "failed",
       "liveModelMs": 15647783,
-      "toolMs": 758578,
       "steps": 937,
       "tokenUsage": {
         "uncachedInput": 5995292,
         "output": 718739,
         "cacheRead": 58034944,
         "cacheWrite": 0
-      },
-      "finalContext": {
-        "surfaceTokens": 28048,
-        "pressureTokens": 79212
       },
       "compactions": 70,
       "completeDeliverableGroups": 0,
@@ -55,17 +50,12 @@
       "contextWindow": 262144,
       "outcome": "complete",
       "liveModelMs": 11109230,
-      "toolMs": 2727772,
       "steps": 684,
       "tokenUsage": {
         "uncachedInput": 5729109,
         "output": 474474,
         "cacheRead": 96490240,
         "cacheWrite": 0
-      },
-      "finalContext": {
-        "surfaceTokens": 158805,
-        "pressureTokens": 199589
       },
       "compactions": null,
       "completeDeliverableGroups": 5,
